@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Buzz Books | Accounting &bull; Tax &bull; Compliance &bull; Advisory</title>
+<meta name="description" content="Buzz Books is a Bryanston-based accounting and advisory firm offering bookkeeping, tax, SARS compliance, payroll, CIPC/CIDB registrations and business advisory services across South Africa.">
+<meta name="theme-color" content="#091428">
+<meta property="og:title" content="Buzz Books | Accounting, Tax, Compliance &amp; Advisory">
+<meta property="og:description" content="We understand business. We strengthen businesses. Full-service accounting, tax and compliance support.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23e8a829'/%3E%3Ctext x='50' y='65' font-size='45' font-family='Arial' font-weight='900' text-anchor='middle' fill='%23091428'%3EBB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════
+   RESET & VARIABLES
+   ═══════════════════════════════════════ */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --navy:#091428;
+  --navy-mid:#0d1f3c;
+  --navy-light:#132b50;
+  --gold:#e8a829;
+  --gold-dark:#c48d1a;
+  --gold-light:#f5c563;
+  --white:#ffffff;
+  --off-white:#f0f2f6;
+  --gray:#8a95a8;
+  --text:#cdd5e0;
+  --radius:14px;
+  --shadow:0 12px 40px rgba(0,0,0,0.25);
+  --transition-smooth:cubic-bezier(0.4,0,0.2,1);
+}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{
+  font-family:'Inter',sans-serif;
+  background:var(--navy);
+  color:var(--text);
+  overflow-x:hidden;
+  line-height:1.7;
+  cursor:default;
+}
+a{text-decoration:none;color:inherit;cursor:pointer}
+ul{list-style:none}
+img{max-width:100%;display:block}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* ═══════════════════════════════════════
+   CUSTOM CURSOR GLOW (desktop only)
+   ═══════════════════════════════════════ */
+.cursor-glow{
+  position:fixed;width:28px;height:28px;border-radius:50%;
+  border:2px solid rgba(232,168,41,0.5);
+  pointer-events:none;z-index:9999;
+  transform:translate(-50%,-50%);
+  transition:width .25s var(--transition-smooth),height .25s var(--transition-smooth),
+             border-color .25s var(--transition-smooth),background .25s var(--transition-smooth);
+  mix-blend-mode:difference;
+  display:none;
+}
+.cursor-glow.active{
+  width:50px;height:50px;
+  border-color:var(--gold);
+  background:rgba(232,168,41,0.08);
+}
+@media(pointer:fine){.cursor-glow{display:block}}
+@media(max-width:768px){.cursor-glow{display:none!important}}
+
+/* ═══════════════════════════════════════
+   UTILITY
+   ═══════════════════════════════════════ */
+.container{max-width:1140px;margin:0 auto;padding:0 24px}
+.section{padding:100px 0}
+.section-label{
+  font-size:12px;font-weight:700;letter-spacing:4px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:12px;display:block;
+}
+.section-heading{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(30px,5vw,48px);font-weight:800;
+  color:var(--white);line-height:1.2;margin-bottom:20px;
+}
+.section-sub{font-size:16px;color:var(--gray);max-width:560px;line-height:1.8}
+.text-center{text-align:center}
+.mx-auto{margin-left:auto;margin-right:auto}
+
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-left{opacity:0;transform:translateX(-50px);transition:all .7s ease}
+.reveal-left.visible{opacity:1;transform:translateX(0)}
+.reveal-right{opacity:0;transform:translateX(50px);transition:all .7s ease}
+.reveal-right.visible{opacity:1;transform:translateX(0)}
+
+/* ═══════════════════════════════════════
+   SCROLL PROGRESS BAR
+   ═══════════════════════════════════════ */
+.scroll-progress{
+  position:fixed;top:0;left:0;height:3px;
+  background:linear-gradient(90deg,var(--gold),var(--gold-light));
+  z-index:1200;width:0%;transition:width .1s linear;
+}
+
+/* ═══════════════════════════════════════
+   NAVBAR
+   ═══════════════════════════════════════ */
+.navbar{position:fixed;top:0;left:0;right:0;z-index:1000;padding:18px 0;transition:all .4s var(--transition-smooth);}
+.navbar.scrolled{background:rgba(9,20,40,0.95);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);padding:12px 0;box-shadow:0 4px 30px rgba(0,0,0,0.3);}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;max-width:1140px;margin:0 auto;padding:0 24px;}
+.nav-logo{display:flex;align-items:center;gap:12px;transition:transform .3s var(--transition-smooth)}
+.nav-logo:hover{transform:scale(1.03)}
+.nav-logo-icon{width:42px;height:42px;background:linear-gradient(135deg,var(--gold),var(--gold-light));border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px;color:var(--navy);transition:box-shadow .3s}
+.nav-logo:hover .nav-logo-icon{box-shadow:0 0 20px rgba(232,168,41,0.4)}
+.nav-logo-text{font-size:18px;font-weight:800;color:var(--white);letter-spacing:1px}
+.nav-links{display:flex;gap:32px;align-items:center}
+.nav-links a{font-size:14px;font-weight:500;color:var(--gray);transition:color .3s var(--transition-smooth);position:relative;}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--gold);transition:width .3s var(--transition-smooth);}
+.nav-links a:hover,.nav-links a.active{color:var(--white)}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%}
+.nav-cta{padding:10px 24px;background:var(--gold);color:var(--navy);font-weight:700;font-size:13px;border-radius:8px;letter-spacing:.5px;transition:all .3s var(--transition-smooth);position:relative;overflow:hidden;}
+.nav-cta::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,0.2),transparent);opacity:0;transition:opacity .3s}
+.nav-cta:hover{background:var(--gold-light);transform:translateY(-2px);box-shadow:0 6px 20px rgba(232,168,41,0.3)}
+.nav-cta:hover::before{opacity:1}
+.nav-cta::after{display:none!important}
+
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;z-index:1001;background:none;border:none;padding:6px;}
+.hamburger span{width:26px;height:2.5px;background:var(--white);border-radius:2px;transition:all .3s var(--transition-smooth)}
+.hamburger.open span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+
+.mobile-menu{display:none;position:fixed;inset:0;background:rgba(9,20,40,0.98);z-index:999;flex-direction:column;align-items:center;justify-content:center;gap:28px;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.mobile-menu.open{display:flex}
+.mobile-menu a{font-size:20px;font-weight:600;color:var(--white);transition:color .3s,transform .3s}
+.mobile-menu a:hover{color:var(--gold);transform:scale(1.05)}
+
+@media(max-width:768px){
+  .nav-links{display:none}
+  .hamburger{display:flex}
+}
+
+/* ═══════════════════════════════════════
+   HERO
+   ═══════════════════════════════════════ */
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding-top:100px;padding-bottom:60px;}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 70% 50% at 70% 40%,rgba(232,168,41,0.08),transparent),radial-gradient(ellipse 50% 60% at 20% 80%,rgba(13,31,60,0.8),transparent);}
+.hero-grid-lines{position:absolute;inset:0;background-image:linear-gradient(rgba(232,168,41,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(232,168,41,0.03) 1px,transparent 1px);background-size:60px 60px;}
+
+/* Floating particles */
+.hero-particles{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.particle{position:absolute;width:4px;height:4px;background:var(--gold);border-radius:50%;opacity:0.15;animation:float-particle linear infinite}
+@keyframes float-particle{
+  0%{transform:translateY(100vh) scale(0);opacity:0}
+  10%{opacity:0.15}
+  90%{opacity:0.15}
+  100%{transform:translateY(-100px) scale(1);opacity:0}
+}
+
+.hero-content{position:relative;z-index:2;width:100%}
+.hero-row{display:flex;align-items:center;gap:60px}
+.hero-left{flex:1.1}
+.hero-right{flex:0.9;display:flex;justify-content:center}
+
+.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 18px;border-radius:50px;background:rgba(232,168,41,0.1);border:1px solid rgba(232,168,41,0.2);font-size:12px;font-weight:600;color:var(--gold);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:28px;transition:all .3s}
+.hero-badge:hover{background:rgba(232,168,41,0.18);border-color:rgba(232,168,41,0.4)}
+.hero-badge .pulse-dot{width:8px;height:8px;background:var(--gold);border-radius:50%;animation:blink 2s ease-in-out infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(38px,6vw,68px);font-weight:900;color:var(--white);line-height:1.1;margin-bottom:8px;}
+.hero h1 .gold{color:var(--gold);position:relative}
+.hero h1 .gold::after{content:'';position:absolute;bottom:-4px;left:0;width:100%;height:4px;background:linear-gradient(90deg,var(--gold),transparent);border-radius:2px}
+.hero-tagline{font-size:clamp(16px,2.5vw,20px);font-weight:300;color:var(--gray);margin-bottom:32px;line-height:1.6;}
+
+.hero-buttons{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:48px}
+.btn-primary{padding:16px 36px;background:var(--gold);color:var(--navy);font-weight:700;font-size:14px;border-radius:10px;letter-spacing:.5px;transition:all .3s var(--transition-smooth);display:inline-flex;align-items:center;gap:10px;border:none;cursor:pointer;position:relative;overflow:hidden}
+.btn-primary::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,0.25),transparent);opacity:0;transition:opacity .3s}
+.btn-primary:hover{background:var(--gold-light);transform:translateY(-3px);box-shadow:0 8px 30px rgba(232,168,41,0.3)}
+.btn-primary:hover::before{opacity:1}
+.btn-primary:active{transform:translateY(-1px)}
+.btn-secondary{padding:16px 36px;border:1.5px solid rgba(255,255,255,0.15);color:var(--white);font-weight:600;font-size:14px;border-radius:10px;transition:all .3s var(--transition-smooth);display:inline-flex;align-items:center;gap:10px;}
+.btn-secondary:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px)}
+.btn-secondary:active{transform:translateY(0)}
+
+.hero-stats{display:flex;gap:40px;flex-wrap:wrap}
+.stat-item{text-align:left;transition:transform .3s}
+.stat-item:hover{transform:translateY(-3px)}
+.stat-num{font-size:36px;font-weight:900;color:var(--gold);line-height:1}
+.stat-label{font-size:12px;color:var(--gray);letter-spacing:1px;text-transform:uppercase;margin-top:4px}
+
+.hero-card{width:340px;height:420px;background:linear-gradient(160deg,var(--navy-mid),var(--navy-light));border:1px solid rgba(232,168,41,0.12);border-radius:24px;padding:36px;position:relative;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,0.4);transition:transform .5s var(--transition-smooth),box-shadow .5s}
+.hero-card:hover{transform:translateY(-8px) rotateX(2deg);box-shadow:0 40px 100px rgba(0,0,0,0.5)}
+.hero-card::before{content:'';position:absolute;top:-60px;right:-60px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(232,168,41,0.12),transparent 70%);}
+.hc-icon{width:56px;height:56px;border-radius:14px;background:linear-gradient(135deg,var(--gold),var(--gold-dark));display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:28px;position:relative;transition:transform .3s}
+.hero-card:hover .hc-icon{transform:scale(1.08) rotate(-3deg)}
+.hc-title{font-size:20px;font-weight:700;color:var(--white);margin-bottom:8px}
+.hc-desc{font-size:13px;color:var(--gray);line-height:1.7;margin-bottom:28px}
+.hc-items{display:flex;flex-direction:column;gap:14px}
+.hc-item{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:10px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.05);transition:all .3s var(--transition-smooth);cursor:default}
+.hc-item:hover{background:rgba(232,168,41,0.08);border-color:rgba(232,168,41,0.15);transform:translateX(6px)}
+.hc-item-dot{width:8px;height:8px;border-radius:50%;background:var(--gold);transition:transform .3s}
+.hc-item:hover .hc-item-dot{transform:scale(1.4)}
+.hc-item span{font-size:13px;font-weight:500;color:var(--white)}
+
+@media(max-width:900px){
+  .hero-row{flex-direction:column;text-align:center}
+  .hero-stats{justify-content:center}
+  .hero-buttons{justify-content:center}
+  .hero-right{display:none}
+}
+
+/* MARQUEE */
+.marquee-wrap{padding:20px 0;border-top:1px solid rgba(232,168,41,0.08);border-bottom:1px solid rgba(232,168,41,0.08);overflow:hidden;}
+.marquee{display:flex;gap:48px;animation:scroll 30s linear infinite;width:max-content;}
+.marquee:hover{animation-play-state:paused;}
+.marquee span{font-size:14px;font-weight:600;color:rgba(232,168,41,0.35);letter-spacing:3px;text-transform:uppercase;white-space:nowrap;transition:color .3s}
+.marquee span:hover{color:rgba(232,168,41,0.7)}
+@keyframes scroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.about-img{position:relative;border-radius:20px;overflow:hidden;background:linear-gradient(135deg,var(--navy-mid),var(--navy-light));padding:48px;min-height:400px;display:flex;flex-direction:column;justify-content:center;border:1px solid rgba(232,168,41,0.1);transition:all .4s var(--transition-smooth)}
+.about-img:hover{border-color:rgba(232,168,41,0.25);box-shadow:0 20px 60px rgba(0,0,0,0.3)}
+.about-img::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;background:linear-gradient(180deg,var(--gold),transparent);}
+.about-big-text{font-family:'Playfair Display',serif;font-size:72px;font-weight:900;color:rgba(232,168,41,0.08);position:absolute;top:20px;right:24px;line-height:1;}
+.about-quote{font-size:22px;font-weight:300;color:var(--white);line-height:1.6;font-style:italic;position:relative;z-index:1;}
+.about-quote strong{color:var(--gold);font-weight:700;font-style:normal}
+.about-text p{margin-bottom:18px;font-size:15px;color:var(--text);line-height:1.9}
+.about-highlights{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+.highlight-item{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:500;color:var(--white);transition:all .3s;padding:8px 12px;border-radius:8px}
+.highlight-item:hover{background:rgba(232,168,41,0.06);transform:translateX(4px)}
+.highlight-check{width:22px;height:22px;border-radius:6px;background:rgba(232,168,41,0.12);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:12px;transition:all .3s}
+.highlight-item:hover .highlight-check{background:var(--gold);color:var(--navy)}
+@media(max-width:768px){.about-grid{grid-template-columns:1fr;gap:36px}.about-highlights{grid-template-columns:1fr}}
+
+/* SERVICES */
+.services-bg{background:var(--navy-mid)}
+.services-header{text-align:center;margin-bottom:60px}
+.services-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.service-card{background:var(--navy);border:1px solid rgba(255,255,255,0.05);border-radius:var(--radius);padding:32px 24px;transition:all .4s var(--transition-smooth);position:relative;overflow:hidden;cursor:default}
+.service-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold-light));transform:scaleX(0);transition:transform .4s var(--transition-smooth);transform-origin:left;}
+.service-card::after{content:'';position:absolute;bottom:0;right:0;width:100px;height:100px;background:radial-gradient(circle,rgba(232,168,41,0.05),transparent 70%);opacity:0;transition:opacity .4s}
+.service-card:hover{transform:translateY(-6px);border-color:rgba(232,168,41,0.2);box-shadow:0 20px 50px rgba(0,0,0,0.3);}
+.service-card:hover::before{transform:scaleX(1)}
+.service-card:hover::after{opacity:1}
+.sc-icon{width:48px;height:48px;border-radius:12px;background:rgba(232,168,41,0.1);display:flex;align-items:center;justify-content:center;margin-bottom:20px;font-size:22px;transition:all .4s var(--transition-smooth);}
+.service-card:hover .sc-icon{background:var(--gold);transform:scale(1.08) rotate(-3deg);box-shadow:0 6px 20px rgba(232,168,41,0.3)}
+.service-card:hover .sc-icon svg{stroke:var(--navy)}
+.sc-title{font-size:16px;font-weight:700;color:var(--white);margin-bottom:8px;transition:color .3s}
+.service-card:hover .sc-title{color:var(--gold)}
+.sc-desc{font-size:13px;color:var(--gray);line-height:1.7}
+@media(max-width:900px){.services-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.services-grid{grid-template-columns:1fr}}
+
+/* INDUSTRIES */
+.industries-header{text-align:center;margin-bottom:50px}
+.industries-flex{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;max-width:800px;margin:0 auto;}
+.ind-tag{padding:14px 28px;border-radius:60px;background:rgba(255,255,255,0.03);border:1.5px solid rgba(255,255,255,0.08);font-size:14px;font-weight:600;color:var(--white);transition:all .4s var(--transition-smooth);cursor:default;display:flex;align-items:center;gap:8px;}
+.ind-tag .ind-icon{font-size:18px;transition:transform .3s}
+.ind-tag:hover{background:var(--gold);color:var(--navy);border-color:var(--gold);transform:translateY(-3px);box-shadow:0 8px 30px rgba(232,168,41,0.25);}
+.ind-tag:hover .ind-icon{transform:scale(1.2)}
+
+/* WHY US */
+.why-bg{background:linear-gradient(135deg,var(--navy-mid),var(--navy));position:relative;overflow:hidden;}
+.why-bg::before{content:'';position:absolute;top:-200px;right:-200px;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(232,168,41,0.06),transparent 70%);}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.why-left .section-sub{margin-bottom:32px}
+.why-features{display:flex;flex-direction:column;gap:20px}
+.why-feature{display:flex;gap:16px;align-items:flex-start;padding:20px;border-radius:12px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.04);transition:all .3s var(--transition-smooth);cursor:default}
+.why-feature:hover{background:rgba(232,168,41,0.05);border-color:rgba(232,168,41,0.12);transform:translateX(8px)}
+.wf-icon{min-width:44px;height:44px;border-radius:10px;background:rgba(232,168,41,0.1);display:flex;align-items:center;justify-content:center;font-size:20px;transition:all .3s}
+.why-feature:hover .wf-icon{background:var(--gold);transform:rotate(-5deg)}
+.wf-title{font-size:15px;font-weight:700;color:var(--white);margin-bottom:4px}
+.wf-desc{font-size:13px;color:var(--gray);line-height:1.7}
+
+.counter-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.counter-card{padding:32px;border-radius:var(--radius);background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.05);text-align:center;transition:all .4s var(--transition-smooth);cursor:default}
+.counter-card:hover{border-color:rgba(232,168,41,0.2);transform:translateY(-6px);background:rgba(232,168,41,0.04);box-shadow:0 16px 40px rgba(0,0,0,0.2)}
+.counter-num{font-size:42px;font-weight:900;color:var(--gold);line-height:1;margin-bottom:6px;}
+.counter-label{font-size:12px;color:var(--gray);letter-spacing:1px;text-transform:uppercase}
+@media(max-width:768px){.why-grid{grid-template-columns:1fr;gap:40px}}
+
+/* TESTIMONIALS CAROUSEL */
+.testimonial-section{text-align:center}
+.testimonial-carousel{max-width:700px;margin:40px auto 0;position:relative;min-height:260px;}
+.testimonial-card{
+  padding:48px;border-radius:20px;background:linear-gradient(135deg,var(--navy-mid),var(--navy-light));
+  border:1px solid rgba(232,168,41,0.1);position:absolute;inset:0;
+  opacity:0;transform:translateX(30px);transition:opacity .5s ease, transform .5s ease;pointer-events:none;
+}
+.testimonial-card.active{opacity:1;transform:translateX(0);position:relative;pointer-events:auto;}
+.testimonial-card .quote-mark{font-family:'Playfair Display',serif;font-size:120px;color:rgba(232,168,41,0.1);position:absolute;top:-10px;left:30px;line-height:1;}
+.testimonial-text{font-size:18px;font-weight:300;color:var(--white);line-height:1.8;position:relative;z-index:1;font-style:italic;margin-bottom:24px;}
+.testimonial-author{font-size:14px;font-weight:700;color:var(--gold)}
+.testimonial-role{font-size:12px;color:var(--gray);margin-top:2px}
+.testimonial-dots{display:flex;gap:10px;justify-content:center;margin-top:28px;}
+.t-dot{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,0.15);border:none;cursor:pointer;transition:all .3s var(--transition-smooth);}
+.t-dot:hover{background:rgba(232,168,41,0.5);transform:scale(1.3)}
+.t-dot.active{background:var(--gold);transform:scale(1.2)}
+
+/* FAQ */
+.faq-list{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:14px;}
+.faq-item{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:12px;overflow:hidden;transition:all .3s var(--transition-smooth)}
+.faq-item:hover{border-color:rgba(232,168,41,0.15)}
+.faq-item.open{border-color:rgba(232,168,41,0.2);background:rgba(232,168,41,0.03)}
+.faq-q{width:100%;text-align:left;padding:22px 26px;background:none;border:none;color:var(--white);font-size:15px;font-weight:600;display:flex;justify-content:space-between;align-items:center;cursor:pointer;gap:16px;transition:color .3s}
+.faq-q:hover{color:var(--gold)}
+.faq-q .plus{font-size:20px;color:var(--gold);transition:transform .3s var(--transition-smooth);flex-shrink:0;}
+.faq-item.open .plus{transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease;}
+.faq-a-inner{padding:0 26px 22px;color:var(--gray);font-size:14px;line-height:1.8;}
+.faq-item.open .faq-a{max-height:300px;}
+
+/* CTA */
+.cta-section{text-align:center;position:relative;overflow:hidden}
+.cta-box{max-width:800px;margin:0 auto;padding:60px 48px;border-radius:24px;background:linear-gradient(135deg,var(--gold),var(--gold-dark));position:relative;overflow:hidden;transition:transform .4s,box-shadow .4s}
+.cta-box:hover{transform:translateY(-4px);box-shadow:0 20px 60px rgba(232,168,41,0.3)}
+.cta-box::before{content:'';position:absolute;top:-80px;right:-80px;width:250px;height:250px;border-radius:50%;background:rgba(255,255,255,0.1);}
+.cta-box::after{content:'';position:absolute;bottom:-60px;left:-60px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,0.06);}
+.cta-box h2{font-family:'Playfair Display',serif;font-size:clamp(28px,4vw,42px);font-weight:900;color:var(--navy);margin-bottom:12px;position:relative;z-index:1;}
+.cta-box p{font-size:16px;color:rgba(9,20,40,0.7);margin-bottom:32px;position:relative;z-index:1}
+.cta-buttons{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;position:relative;z-index:1}
+.btn-dark{padding:16px 36px;background:var(--navy);color:var(--white);font-weight:700;font-size:14px;border-radius:10px;transition:all .3s var(--transition-smooth);display:inline-flex;align-items:center;gap:10px;}
+.btn-dark:hover{background:var(--navy-mid);transform:translateY(-3px);box-shadow:0 8px 30px rgba(0,0,0,0.3)}
+.btn-outline-dark{padding:16px 36px;border:2px solid var(--navy);color:var(--navy);font-weight:700;font-size:14px;border-radius:10px;transition:all .3s var(--transition-smooth);}
+.btn-outline-dark:hover{background:var(--navy);color:var(--white);transform:translateY(-2px)}
+
+/* ═══════════════════════════════════════
+   CONTACT — JOTFORM EMBED
+   ═══════════════════════════════════════ */
+.contact-bg{background:var(--navy-mid)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.contact-info-cards{display:flex;flex-direction:column;gap:20px;margin-top:32px}
+.ci-card{display:flex;gap:16px;align-items:center;padding:20px;border-radius:12px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.05);transition:all .4s var(--transition-smooth);cursor:pointer}
+.ci-card:hover{border-color:rgba(232,168,41,0.25);transform:translateX(8px);background:rgba(232,168,41,0.04);box-shadow:0 8px 24px rgba(0,0,0,0.15)}
+.ci-icon{min-width:50px;height:50px;border-radius:12px;background:rgba(232,168,41,0.1);display:flex;align-items:center;justify-content:center;font-size:22px;transition:all .3s}
+.ci-card:hover .ci-icon{background:var(--gold);transform:rotate(-5deg)}
+.ci-label{font-size:12px;color:var(--gray);letter-spacing:1px;text-transform:uppercase}
+.ci-value{font-size:15px;font-weight:600;color:var(--white);margin-top:2px}
+
+.contact-form-wrap{
+  border-radius:20px;
+  background:var(--navy);
+  border:1px solid rgba(255,255,255,0.06);
+  overflow:visible;
+  min-height:620px;
+  transition:border-color .3s;
+}
+.contact-form-wrap:hover{border-color:rgba(232,168,41,0.15)}
+.form-title-bar{
+  padding:24px 28px 18px;
+  border-bottom:1px solid rgba(255,255,255,0.06);
+}
+.form-title{font-size:20px;font-weight:700;color:var(--white);margin-bottom:4px}
+.form-subtitle{font-size:13px;color:var(--gray);line-height:1.6}
+.jotform-embed-container{
+  padding:8px 12px;
+  min-height:540px;
+}
+.jotform-embed-container iframe{
+  width:100%;
+  min-height:540px;
+  height:540px;
+  border:none;
+  border-radius:12px;
+  overflow-y:auto;
+}
+
+@media(max-width:768px){
+  .contact-grid{grid-template-columns:1fr}
+  .jotform-embed-container{padding:4px 0}
+}
+
+/* FOOTER */
+footer{padding:60px 0 100px;border-top:1px solid rgba(255,255,255,0.05);}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
+.footer-brand .nav-logo{margin-bottom:16px}
+.footer-desc{font-size:13px;color:var(--gray);line-height:1.8;margin-bottom:20px}
+.social-links{display:flex;gap:10px}
+.social-link{width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,0.05);display:flex;align-items:center;justify-content:center;transition:all .3s var(--transition-smooth);font-size:16px;color:var(--gray);}
+.social-link:hover{background:var(--gold);color:var(--navy);transform:translateY(-3px);box-shadow:0 6px 16px rgba(232,168,41,0.3)}
+.footer-col h4{font-size:13px;font-weight:700;color:var(--white);letter-spacing:1px;text-transform:uppercase;margin-bottom:18px}
+.footer-col a{display:block;font-size:13px;color:var(--gray);margin-bottom:10px;transition:all .3s var(--transition-smooth);padding:2px 0}
+.footer-col a:hover{color:var(--gold);transform:translateX(4px)}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:24px;border-top:1px solid rgba(255,255,255,0.05);font-size:12px;color:var(--gray);flex-wrap:wrap;gap:12px;}
+.footer-hashtag{font-size:16px;font-weight:800;color:var(--gold);font-style:italic}
+@media(max-width:768px){.footer-grid{grid-template-columns:1fr 1fr;gap:30px}footer{padding-bottom:110px;}}
+@media(max-width:480px){.footer-grid{grid-template-columns:1fr}}
+
+/* WHATSAPP FAB */
+.whatsapp-fab{position:fixed;bottom:28px;right:28px;z-index:900;width:60px;height:60px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 24px rgba(37,211,102,0.4);transition:all .3s var(--transition-smooth);cursor:pointer;border:none}
+.whatsapp-fab:hover{transform:scale(1.12) rotate(5deg);box-shadow:0 8px 32px rgba(37,211,102,0.5)}
+.whatsapp-fab svg{width:30px;height:30px;fill:white}
+/* Ripple animation */
+.whatsapp-fab::after{content:'';position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(37,211,102,0.4);animation:wa-ripple 2s ease-out infinite}
+@keyframes wa-ripple{0%{transform:scale(1);opacity:1}100%{transform:scale(1.5);opacity:0}}
+
+/* WHATSAPP SERVICE MENU POPUP */
+.wa-menu-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:2000;display:none;align-items:center;justify-content:center;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);animation:fadeIn .3s ease}
+.wa-menu-overlay.open{display:flex}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.wa-menu{background:var(--navy-mid);border:1px solid rgba(232,168,41,0.2);border-radius:20px;padding:32px 28px;max-width:420px;width:92%;max-height:85vh;overflow-y:auto;position:relative;box-shadow:0 30px 80px rgba(0,0,0,0.5);animation:slideUp .35s var(--transition-smooth)}
+@keyframes slideUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.wa-menu-close{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.06);border:none;color:var(--gray);font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .3s}
+.wa-menu-close:hover{background:rgba(232,168,41,0.15);color:var(--gold);transform:rotate(90deg)}
+.wa-menu-header{text-align:center;margin-bottom:24px}
+.wa-menu-logo{width:52px;height:52px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+.wa-menu-logo svg{width:28px;height:28px;fill:#fff}
+.wa-menu-title{font-size:18px;font-weight:700;color:var(--white);margin-bottom:4px}
+.wa-menu-sub{font-size:13px;color:var(--gray);line-height:1.6}
+.wa-menu-list{display:flex;flex-direction:column;gap:8px;margin-bottom:20px}
+.wa-menu-item{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:12px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);cursor:pointer;transition:all .3s var(--transition-smooth)}
+.wa-menu-item:hover{background:rgba(37,211,102,0.1);border-color:rgba(37,211,102,0.3);transform:translateX(6px)}
+.wa-menu-item .wmi-num{min-width:30px;height:30px;border-radius:8px;background:rgba(232,168,41,0.12);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;transition:all .3s}
+.wa-menu-item:hover .wmi-num{background:var(--gold);color:var(--navy)}
+.wa-menu-item .wmi-text{font-size:14px;font-weight:600;color:var(--white)}
+.wa-menu-item .wmi-desc{font-size:11px;color:var(--gray);margin-top:2px}
+.wa-menu-footer{text-align:center;padding-top:16px;border-top:1px solid rgba(255,255,255,0.06)}
+.wa-menu-footer p{font-size:11px;color:var(--gray);margin-bottom:12px}
+.wa-menu-call{display:inline-flex;align-items:center;gap:8px;padding:12px 28px;border-radius:10px;background:#25d366;color:#fff;font-weight:700;font-size:13px;border:none;cursor:pointer;transition:all .3s var(--transition-smooth)}
+.wa-menu-call:hover{background:#1fb855;transform:translateY(-2px);box-shadow:0 6px 20px rgba(37,211,102,0.3)}
+
+/* AI CHAT AGENT */
+.ai-chat-fab{position:fixed;bottom:28px;left:28px;z-index:900;width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-dark));display:flex;align-items:center;justify-content:center;box-shadow:0 6px 24px rgba(232,168,41,0.4);transition:all .3s var(--transition-smooth);cursor:pointer;border:none}
+.ai-chat-fab:hover{transform:scale(1.12) rotate(-5deg);box-shadow:0 8px 32px rgba(232,168,41,0.5)}
+.ai-chat-fab svg{width:28px;height:28px}
+.ai-chat-badge{position:absolute;top:-2px;right:-2px;width:18px;height:18px;border-radius:50%;background:#25d366;border:2px solid var(--navy);animation:blink 2s ease-in-out infinite}
+.ai-chat-window{position:fixed;bottom:100px;left:28px;z-index:2000;width:380px;max-height:560px;background:var(--navy-mid);border:1px solid rgba(232,168,41,0.2);border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,0.5);display:none;flex-direction:column;overflow:hidden;animation:slideUp .35s var(--transition-smooth)}
+.ai-chat-window.open{display:flex}
+.ai-chat-head{padding:18px 20px;background:linear-gradient(135deg,var(--gold),var(--gold-dark));display:flex;align-items:center;gap:12px}
+.ai-chat-avatar{width:40px;height:40px;border-radius:50%;background:var(--navy);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;color:var(--gold)}
+.ai-chat-head-info{flex:1}
+.ai-chat-head-name{font-size:15px;font-weight:700;color:var(--navy)}
+.ai-chat-head-status{font-size:11px;color:rgba(9,20,40,0.6);display:flex;align-items:center;gap:6px}
+.ai-chat-head-status .online-dot{width:7px;height:7px;border-radius:50%;background:#25d366}
+.ai-chat-close{width:32px;height:32px;border-radius:50%;background:rgba(9,20,40,0.15);border:none;color:var(--navy);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .3s}
+.ai-chat-close:hover{background:rgba(9,20,40,0.25)}
+.ai-chat-messages{flex:1;overflow-y:auto;padding:20px 16px;display:flex;flex-direction:column;gap:12px;min-height:300px;max-height:360px}
+.ai-msg{max-width:85%;padding:12px 16px;border-radius:16px;font-size:13px;line-height:1.7;animation:fadeIn .3s ease}
+.ai-msg.bot{align-self:flex-start;background:rgba(255,255,255,0.06);color:var(--white);border-bottom-left-radius:4px}
+.ai-msg.user{align-self:flex-end;background:var(--gold);color:var(--navy);font-weight:600;border-bottom-right-radius:4px}
+.ai-msg .typing-dots{display:inline-flex;gap:4px}
+.ai-msg .typing-dots span{width:6px;height:6px;border-radius:50%;background:var(--gold);animation:typingBounce .6s ease-in-out infinite}
+.ai-msg .typing-dots span:nth-child(2){animation-delay:.15s}
+.ai-msg .typing-dots span:nth-child(3){animation-delay:.3s}
+@keyframes typingBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.ai-quick-actions{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 12px}
+.ai-quick-btn{padding:8px 14px;border-radius:20px;background:rgba(232,168,41,0.1);border:1px solid rgba(232,168,41,0.2);color:var(--gold);font-size:11px;font-weight:600;cursor:pointer;transition:all .3s var(--transition-smooth);white-space:nowrap}
+.ai-quick-btn:hover{background:var(--gold);color:var(--navy);transform:translateY(-2px)}
+.ai-chat-input-wrap{display:flex;gap:8px;padding:14px 16px;border-top:1px solid rgba(255,255,255,0.06);background:rgba(0,0,0,0.15)}
+.ai-chat-input{flex:1;padding:12px 16px;border-radius:12px;border:1.5px solid rgba(255,255,255,0.08);background:rgba(255,255,255,0.03);color:var(--white);font-family:'Inter',sans-serif;font-size:13px;outline:none;transition:border-color .3s}
+.ai-chat-input:focus{border-color:var(--gold)}
+.ai-chat-input::placeholder{color:var(--gray)}
+.ai-chat-send{width:44px;height:44px;border-radius:12px;background:var(--gold);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .3s var(--transition-smooth)}
+.ai-chat-send:hover{background:var(--gold-light);transform:scale(1.08)}
+.ai-chat-send svg{width:18px;height:18px}
+@media(max-width:480px){.ai-chat-window{left:8px;right:8px;bottom:90px;width:auto}.ai-chat-fab{left:16px;bottom:96px;width:52px;height:52px}}
+
+/* BACK TO TOP */
+.back-top{position:fixed;bottom:28px;right:100px;z-index:900;width:46px;height:46px;border-radius:12px;background:var(--navy-light);border:1px solid rgba(232,168,41,0.2);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:all .3s var(--transition-smooth);cursor:pointer;color:var(--gold);font-size:18px;}
+.back-top.show{opacity:1;pointer-events:all}
+.back-top:hover{background:var(--gold);color:var(--navy);transform:translateY(-3px)}
+
+/* STICKY MOBILE CTA BAR */
+.mobile-cta-bar{
+  display:none;position:fixed;bottom:0;left:0;right:0;z-index:950;
+  background:var(--navy-mid);border-top:1px solid rgba(232,168,41,0.2);
+  padding:10px 16px;gap:10px;
+  padding-bottom:max(10px,env(safe-area-inset-bottom));
+}
+.mobile-cta-bar a,.mobile-cta-bar button{
+  flex:1;text-align:center;padding:13px 10px;border-radius:10px;font-weight:700;font-size:13px;
+  display:flex;align-items:center;justify-content:center;gap:6px;transition:all .2s;
+}
+.mobile-cta-bar a:active,.mobile-cta-bar button:active{transform:scale(0.97)}
+.mobile-cta-bar .call-btn{background:rgba(255,255,255,0.08);color:var(--white);}
+.mobile-cta-bar .wa-btn{background:#25d366;color:#fff;}
+@media(max-width:768px){.mobile-cta-bar{display:flex}}
+
+.icon{display:inline-block;width:1em;height:1em;vertical-align:middle}
+
+/* ═══════════════════════════════════════
+   MOBILE FIT — responsive refinements
+   ═══════════════════════════════════════ */
+@media(max-width:768px){
+  .section{padding:64px 0}
+  .container{padding:0 18px}
+  .hero{padding-top:84px;padding-bottom:40px;min-height:auto}
+  .hero-badge{margin-bottom:20px}
+  .hero-buttons{margin-bottom:34px}
+  .hero-stats{gap:24px;justify-content:center}
+  .about-img{padding:30px;min-height:280px}
+  .about-big-text{font-size:48px;top:12px;right:16px}
+  .about-quote{font-size:18px}
+  .cta-box{padding:40px 24px;border-radius:18px}
+  .testimonial-card{padding:32px 22px}
+  .testimonial-card .quote-mark{font-size:80px;left:16px;top:-4px}
+  .faq-q{padding:18px 18px;font-size:14px}
+  .faq-a-inner{padding:0 18px 18px}
+  .service-card{padding:26px 18px}
+  .counter-card{padding:22px 14px}
+  .counter-num{font-size:34px}
+  .ind-tag{padding:11px 20px;font-size:13px}
+  .footer-grid{gap:30px}
+}
+@media(max-width:480px){
+  .section{padding:52px 0}
+  .container{padding:0 16px}
+  .hero{padding-top:76px}
+  .hero-buttons{flex-direction:column;align-items:stretch}
+  .hero-buttons a{justify-content:center}
+  .hero-stats{gap:18px}
+  .stat-num{font-size:28px}
+  .cta-box{padding:34px 18px}
+  .cta-buttons{flex-direction:column;align-items:stretch}
+  .cta-buttons a{justify-content:center}
+  .counter-grid{grid-template-columns:1fr 1fr;gap:12px}
+  .back-top{right:16px;bottom:96px}
+  .whatsapp-fab{right:16px;bottom:96px;width:52px;height:52px}
+  .mobile-cta-bar{padding:8px 12px}
+}
+
+/* Hard safety net: never allow any element to force horizontal scroll */
+html,body{max-width:100%;overflow-x:hidden}
+* { min-width:0; }
+img,svg,video,canvas,iframe{max-width:100%;height:auto}
+
+/* ═══════════════════════════════════════
+   SMOOTH TOUCH INTERACTIONS (mobile)
+   ═══════════════════════════════════════ */
+@media(hover:none){
+  .service-card:active{transform:scale(0.98);border-color:rgba(232,168,41,0.2)}
+  .ind-tag:active{background:var(--gold);color:var(--navy)}
+  .btn-primary:active{transform:scale(0.97)}
+  .ci-card:active{border-color:rgba(232,168,41,0.25);background:rgba(232,168,41,0.04)}
+}
+
+/* ═══════════════════════════════════════
+   SHARE BUTTON IN FOOTER
+   ═══════════════════════════════════════ */
+#shareSiteBtn{
+  background:none;border:1px solid rgba(232,168,41,0.3);color:var(--gold);
+  padding:8px 16px;border-radius:999px;font-size:12px;font-weight:700;
+  cursor:pointer;transition:all .3s var(--transition-smooth);
+}
+#shareSiteBtn:hover{background:var(--gold);color:var(--navy);transform:translateY(-2px)}
+</style>
+</head>
+<body>
+
+<!-- CUSTOM CURSOR GLOW -->
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- ═══ NAVBAR ═══ -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="#home" class="nav-logo">
+      <div class="nav-logo-icon">BB</div>
+      <div class="nav-logo-text">BUZZ BOOKS</div>
+    </a>
+    <div class="nav-links">
+      <a href="#home" class="active">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#industries">Industries</a>
+      <a href="#why">Why Us</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact" class="nav-cta">Get In Touch</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#home">Home</a>
+  <a href="#about">About</a>
+  <a href="#services">Services</a>
+  <a href="#industries">Industries</a>
+  <a href="#why">Why Us</a>
+  <a href="#faq">FAQ</a>
+  <a href="#contact">Contact</a>
+</div>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-lines"></div>
+  <div class="hero-particles" id="heroParticles"></div>
+  <div class="container hero-content">
+    <div class="hero-row">
+      <div class="hero-left">
+        <div class="hero-badge"><span class="pulse-dot"></span>Trusted Accounting Partner</div>
+        <h1>Your Business,<br><span class="gold">Our Priority.</span></h1>
+        <p class="hero-tagline">Expert accounting, tax, compliance and advisory services that strengthen your business from the ground up.</p>
+        <div class="hero-buttons">
+          <a href="#contact" class="btn-primary">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            Book a Consultation
+          </a>
+          <a href="#services" class="btn-secondary">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+            Our Services
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item"><div class="stat-num" data-target="500" data-suffix="+">0</div><div class="stat-label">Clients Served</div></div>
+          <div class="stat-item"><div class="stat-num" data-target="10" data-suffix="+">0</div><div class="stat-label">Years Experience</div></div>
+          <div class="stat-item"><div class="stat-num" data-target="9" data-suffix="">0</div><div class="stat-label">Industries</div></div>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="hero-card">
+          <div class="hc-icon">
+            <svg width="26" height="26" fill="none" stroke="#091428" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          </div>
+          <div class="hc-title">Full-Service Solutions</div>
+          <div class="hc-desc">Everything your business needs under one roof.</div>
+          <div class="hc-items">
+            <div class="hc-item"><div class="hc-item-dot"></div><span>Tax &amp; SARS Compliance</span></div>
+            <div class="hc-item"><div class="hc-item-dot"></div><span>CIPC &amp; CIDB Registrations</span></div>
+            <div class="hc-item"><div class="hc-item-dot"></div><span>Payroll &amp; Bookkeeping</span></div>
+            <div class="hc-item"><div class="hc-item-dot"></div><span>Business Advisory</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ MARQUEE ═══ -->
+<div class="marquee-wrap">
+  <div class="marquee" id="marquee">
+    <span>Accounting</span><span>&bull;</span><span>Tax Services</span><span>&bull;</span><span>SARS Audits</span><span>&bull;</span>
+    <span>Payroll</span><span>&bull;</span><span>Bookkeeping</span><span>&bull;</span><span>CIPC</span><span>&bull;</span>
+    <span>CIDB</span><span>&bull;</span><span>Advisory</span><span>&bull;</span><span>Compliance</span><span>&bull;</span>
+    <span>Project Management</span><span>&bull;</span>
+    <span>Accounting</span><span>&bull;</span><span>Tax Services</span><span>&bull;</span><span>SARS Audits</span><span>&bull;</span>
+    <span>Payroll</span><span>&bull;</span><span>Bookkeeping</span><span>&bull;</span><span>CIPC</span><span>&bull;</span>
+    <span>CIDB</span><span>&bull;</span><span>Advisory</span><span>&bull;</span><span>Compliance</span><span>&bull;</span>
+    <span>Project Management</span><span>&bull;</span>
+  </div>
+</div>
+
+<!-- ═══ ABOUT ═══ -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img reveal-left">
+        <div class="about-big-text">BB</div>
+        <p class="about-quote">"We <strong>understand</strong> business.<br>We <strong>strengthen</strong> businesses."</p>
+      </div>
+      <div class="reveal-right">
+        <span class="section-label">About Us</span>
+        <h2 class="section-heading">A Partner You<br>Can Count On</h2>
+        <div class="about-text">
+          <p>Buzz Books is a Bryanston-based accounting and advisory firm committed to helping businesses thrive. From startups to established enterprises, we deliver hands-on financial expertise that makes a real difference.</p>
+          <p>Our team brings deep knowledge across accounting, tax, compliance and business advisory&mdash;giving you the confidence to focus on growing your business while we handle the numbers.</p>
+        </div>
+        <div class="about-highlights">
+          <div class="highlight-item"><div class="highlight-check">&#10003;</div>SARS Registered Tax Practitioners</div>
+          <div class="highlight-item"><div class="highlight-check">&#10003;</div>CIPC Accredited</div>
+          <div class="highlight-item"><div class="highlight-check">&#10003;</div>Multi-Industry Expertise</div>
+          <div class="highlight-item"><div class="highlight-check">&#10003;</div>Dedicated Support</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SERVICES ═══ -->
+<section class="section services-bg" id="services">
+  <div class="container">
+    <div class="services-header reveal">
+      <span class="section-label">What We Do</span>
+      <h2 class="section-heading">Our Services</h2>
+      <p class="section-sub mx-auto">Comprehensive solutions tailored to your business needs, delivered by experienced professionals.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal"><div class="sc-icon"><svg width="24" height="24" fill="none" stroke="var(--gold)" stroke-width="2" viewBox="0 0 24 24"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg></div><div class="sc-title">Bookkeeping &amp; Accounting</div><div class="sc-desc">Accurate financial records and reporting that keep your business compliant and informed.</div></div>
+      <div class="service-card reveal"><div class="sc-icon"><svg width="24" height="24" fill="none" stroke="var(--gold)" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg></div><div class="sc-title">Tax Services &amp; SARS Audits</div><div class="sc-desc">Strategic tax planning, returns filing and full audit representation before SARS.</div></div>
+      <div class="service-card reveal"><div class="sc-icon"><svg width="24" height="24" fill="none" stroke="var(--gold)" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div><div class="sc-title">Tax Debt Resolution</div><div class="sc-desc">Expert negotiation with SARS to resolve outstanding tax debts and payment arrangements.</div></div>
+      <div class="service-card reveal"><div class="sc-icon"><svg width="24" height="24" fill="none" stroke="var(--gold)" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></div><div class="sc-title">Payroll Management</div><div class="sc-desc">End-to-end payroll processing, UIF, SDL and employee tax certificates handled seamlessly.</div></div>
+      <div class="service-card reveal"><div class="sc-icon"><svg width="24" height="24" fill="none" stroke="var(--gold)" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div><div class="sc-title">CIPC Secretarial Services</div><div class="sc-desc">Company registrations, annual returns, amendments and all CIPC filings under one roof.</div></div>
+      <div class="service-card reveal"><div class="sc-icon"><svg width="24" height="24" fill="none" stroke="var(--gold)" stroke-width="2" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div><div class="sc-title">CIDB Applications</div><div class="sc-desc">Registration and grading applications for the Construction Industry Development Board.</div></div>
+      <div class="service-card reveal"><div class="sc-icon"><svg width="24" height="24" fill="none" stroke="var(--gold)" stroke-width="2" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg></div><div class="sc-title">Project Management</div><div class="sc-desc">Structured project oversight to keep your initiatives on track, on time and on budget.</div></div>
+      <div class="service-card reveal"><div class="sc-icon"><svg width="24" height="24" fill="none" stroke="var(--gold)" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div><div class="sc-title">Business Advisory</div><div class="sc-desc">Strategic consulting to help you make smarter decisions and grow sustainably.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ INDUSTRIES ═══ -->
+<section class="section" id="industries">
+  <div class="container">
+    <div class="industries-header reveal">
+      <span class="section-label">Who We Serve</span>
+      <h2 class="section-heading">Industries We Work With</h2>
+      <p class="section-sub mx-auto">We bring specialised knowledge to each industry, understanding the unique challenges you face.</p>
+    </div>
+    <div class="industries-flex">
+      <div class="ind-tag reveal"><span class="ind-icon">&#127959;</span> Construction</div>
+      <div class="ind-tag reveal"><span class="ind-icon">&#9881;</span> Civil Engineering</div>
+      <div class="ind-tag reveal"><span class="ind-icon">&#127981;</span> Manufacturing</div>
+      <div class="ind-tag reveal"><span class="ind-icon">&#127806;</span> Farming &amp; Agriculture</div>
+      <div class="ind-tag reveal"><span class="ind-icon">&#10084;</span> NPOs</div>
+      <div class="ind-tag reveal"><span class="ind-icon">&#127891;</span> Schools &amp; Education</div>
+      <div class="ind-tag reveal"><span class="ind-icon">&#128737;</span> Insurance</div>
+      <div class="ind-tag reveal"><span class="ind-icon">&#9878;</span> Legal Services</div>
+      <div class="ind-tag reveal"><span class="ind-icon">&#9884;</span> Healthcare</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ WHY US ═══ -->
+<section class="section why-bg" id="why">
+  <div class="container">
+    <div class="why-grid">
+      <div class="why-left reveal-left">
+        <span class="section-label">Why Buzz Books</span>
+        <h2 class="section-heading">Built on Trust,<br>Driven by Results</h2>
+        <p class="section-sub">We go beyond the numbers. Our team becomes an extension of your business, providing proactive guidance every step of the way.</p>
+        <div class="why-features">
+          <div class="why-feature"><div class="wf-icon">&#9733;</div><div><div class="wf-title">Personalised Attention</div><div class="wf-desc">Every client gets a dedicated advisor who understands their unique business.</div></div></div>
+          <div class="why-feature"><div class="wf-icon">&#128640;</div><div><div class="wf-title">Proactive Compliance</div><div class="wf-desc">We keep you ahead of SARS deadlines and regulatory changes&mdash;no surprises.</div></div></div>
+          <div class="why-feature"><div class="wf-icon">&#128170;</div><div><div class="wf-title">End-to-End Service</div><div class="wf-desc">From bookkeeping to advisory, one firm handles it all so nothing falls through the cracks.</div></div></div>
+        </div>
+      </div>
+      <div class="reveal-right">
+        <div class="counter-grid">
+          <div class="counter-card"><div class="counter-num" data-target="500" data-suffix="+">0</div><div class="counter-label">Happy Clients</div></div>
+          <div class="counter-card"><div class="counter-num" data-target="10" data-suffix="+">0</div><div class="counter-label">Years in Business</div></div>
+          <div class="counter-card"><div class="counter-num" data-target="98" data-suffix="%">0</div><div class="counter-label">Client Retention</div></div>
+          <div class="counter-card"><div class="counter-num" data-target="9" data-suffix="">0</div><div class="counter-label">Industries Served</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TESTIMONIALS (carousel) ═══ -->
+<section class="section testimonial-section">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-label">Testimonials</span>
+      <h2 class="section-heading">What Our Clients Say</h2>
+    </div>
+    <div class="testimonial-carousel reveal" id="testimonialCarousel">
+      <div class="testimonial-card active">
+        <div class="quote-mark">&ldquo;</div>
+        <p class="testimonial-text">Buzz Books transformed how we handle our finances. Their team resolved our SARS issues swiftly and set up systems that keep everything running smoothly. We finally have peace of mind.</p>
+        <div class="testimonial-author">Managing Director</div>
+        <div class="testimonial-role">Construction Company, Gauteng</div>
+      </div>
+      <div class="testimonial-card">
+        <div class="quote-mark">&ldquo;</div>
+        <p class="testimonial-text">From CIPC filings to payroll, Buzz Books handles it all without us having to chase them. It's the first time our compliance has genuinely felt under control.</p>
+        <div class="testimonial-author">Operations Manager</div>
+        <div class="testimonial-role">Manufacturing Firm, Johannesburg</div>
+      </div>
+      <div class="testimonial-card">
+        <div class="quote-mark">&ldquo;</div>
+        <p class="testimonial-text">Their advisory input helped us restructure our tax planning and cut unnecessary costs. Responsive, knowledgeable, and genuinely invested in our growth.</p>
+        <div class="testimonial-author">Founder</div>
+        <div class="testimonial-role">Agricultural Supplier, Limpopo</div>
+      </div>
+    </div>
+    <div class="testimonial-dots" id="testimonialDots"></div>
+  </div>
+</section>
+
+<!-- ═══ FAQ ═══ -->
+<section class="section services-bg" id="faq">
+  <div class="container">
+    <div class="services-header reveal">
+      <span class="section-label">Common Questions</span>
+      <h2 class="section-heading">Frequently Asked Questions</h2>
+      <p class="section-sub mx-auto">Quick answers to the questions we hear most often.</p>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q">What industries do you specialise in?<span class="plus">+</span></button>
+        <div class="faq-a"><div class="faq-a-inner">We work across construction, civil engineering, manufacturing, farming &amp; agriculture, NPOs, schools &amp; education, insurance, legal services and healthcare &mdash; but we take on businesses from any sector.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Can you help if I'm already behind with SARS?<span class="plus">+</span></button>
+        <div class="faq-a"><div class="faq-a-inner">Yes. Tax debt resolution and SARS audit support are core services &mdash; we negotiate payment arrangements and help bring outstanding compliance up to date.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Do you only work with large companies?<span class="plus">+</span></button>
+        <div class="faq-a"><div class="faq-a-inner">Not at all. We support businesses of every size, from startups and sole proprietors to established enterprises and NPOs.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">How quickly can we get started?<span class="plus">+</span></button>
+        <div class="faq-a"><div class="faq-a-inner">Message us on WhatsApp and we'll typically respond the same business day to schedule an initial consultation.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA ═══ -->
+<section class="section cta-section">
+  <div class="container">
+    <div class="cta-box reveal">
+      <h2>Ready to Strengthen<br>Your Business?</h2>
+      <p>Let's talk about how we can help you stay compliant, save on tax and grow with confidence.</p>
+      <div class="cta-buttons">
+        <a href="https://wa.me/27789786909" target="_blank" rel="noopener" class="btn-dark">
+          <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.611.611l4.458-1.495A11.952 11.952 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.37 0-4.567-.82-6.29-2.19l-.44-.362-3.12 1.046 1.046-3.12-.362-.44A9.955 9.955 0 012 12C2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"/></svg>
+          WhatsApp Us
+        </a>
+        <a href="#contact" class="btn-outline-dark">Send a Message</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CONTACT — WITH JOTFORM ═══ -->
+<section class="section contact-bg" id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="reveal-left">
+        <span class="section-label">Contact Us</span>
+        <h2 class="section-heading">Let's Get<br>Started</h2>
+        <p class="section-sub">Reach out today and let us take the stress out of your accounting and compliance needs.</p>
+        <div class="contact-info-cards">
+          <a href="https://wa.me/27789786909" target="_blank" rel="noopener" class="ci-card"><div class="ci-icon">&#128222;</div><div><div class="ci-label">WhatsApp / Call</div><div class="ci-value">078 978 6909</div></div></a>
+          <a href="mailto:Buzzbookss1@gmail.com" class="ci-card"><div class="ci-icon">&#9993;</div><div><div class="ci-label">Email</div><div class="ci-value">Buzzbookss1@gmail.com</div></div></a>
+          <a href="https://www.google.com/maps/search/?api=1&query=Cedarwoods+Offices+Bryanston" target="_blank" rel="noopener" class="ci-card"><div class="ci-icon">&#128205;</div><div><div class="ci-label">Office</div><div class="ci-value">Bryanston, Cedarwoods Offices</div></div></a>
+          <div class="ci-card"><div class="ci-icon">&#128336;</div><div><div class="ci-label">Business Hours</div><div class="ci-value">Mon &ndash; Fri: 08:00 &ndash; 17:00</div></div></div>
+        </div>
+      </div>
+      <div class="reveal-right">
+        <div class="contact-form-wrap">
+          <div class="form-title-bar">
+            <div class="form-title">Send Us a Message</div>
+            <div class="form-subtitle">Fill out the form below and our team will get back to you within 24 hours.</div>
+          </div>
+          <div class="jotform-embed-container">
+            <iframe
+              id="JotFormIFrame-263340857239059"
+              title="Buzz Books Contact Form"
+              src="https://form.jotform.com/263340857239059"
+              frameborder="0"
+              scrolling="yes"
+              allowfullscreen
+              allow="geolocation; microphone; camera; fullscreen"
+              style="width:100%;height:540px;border:none;"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="nav-logo"><div class="nav-logo-icon">BB</div><div class="nav-logo-text">BUZZ BOOKS</div></a>
+        <p class="footer-desc">We understand business. We strengthen businesses. Your trusted partner in accounting, tax, compliance and advisory services.</p>
+        <div class="social-links">
+          <a href="#" class="social-link" title="Facebook" aria-label="Facebook">f</a>
+          <a href="#" class="social-link" title="LinkedIn" aria-label="LinkedIn">in</a>
+          <a href="#" class="social-link" title="Instagram" aria-label="Instagram">ig</a>
+        </div>
+      </div>
+      <div class="footer-col"><h4>Quick Links</h4><a href="#about">About Us</a><a href="#services">Services</a><a href="#industries">Industries</a><a href="#contact">Contact</a></div>
+      <div class="footer-col"><h4>Services</h4><a href="#services">Bookkeeping</a><a href="#services">Tax Services</a><a href="#services">Payroll</a><a href="#services">CIPC &amp; CIDB</a></div>
+      <div class="footer-col"><h4>Contact</h4><a href="tel:0789786909">078 978 6909</a><a href="mailto:Buzzbookss1@gmail.com">Buzzbookss1@gmail.com</a><a href="https://www.google.com/maps/search/?api=1&query=Cedarwoods+Offices+Bryanston" target="_blank" rel="noopener">Bryanston, JHB</a></div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span id="year"></span> Buzz Books. All rights reserved.</span>
+      <button id="shareSiteBtn">&#128172; Share this site on WhatsApp</button>
+      <span class="footer-hashtag">#BuzzBooksMustWork</span>
+    </div>
+  </div>
+</footer>
+
+<!-- WHATSAPP FAB -->
+<button class="whatsapp-fab" id="waFab" title="Chat on WhatsApp" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.611.611l4.458-1.495A11.952 11.952 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.37 0-4.567-.82-6.29-2.19l-.44-.362-3.12 1.046 1.046-3.12-.362-.44A9.955 9.955 0 012 12C2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"/></svg>
+</button>
+
+<!-- WHATSAPP SERVICE MENU OVERLAY -->
+<div class="wa-menu-overlay" id="waMenuOverlay">
+  <div class="wa-menu">
+    <button class="wa-menu-close" id="waMenuClose" aria-label="Close">&times;</button>
+    <div class="wa-menu-header">
+      <div class="wa-menu-logo"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.611.611l4.458-1.495A11.952 11.952 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.37 0-4.567-.82-6.29-2.19l-.44-.362-3.12 1.046 1.046-3.12-.362-.44A9.955 9.955 0 012 12C2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"/></svg></div>
+      <div class="wa-menu-title">Buzz Books Services</div>
+      <div class="wa-menu-sub">Select a service below and we'll auto-respond on WhatsApp with all the details</div>
+    </div>
+    <div class="wa-menu-list" id="waMenuList">
+      <div class="wa-menu-item" data-service="1"><div class="wmi-num">1</div><div><div class="wmi-text">&#128218; Bookkeeping &amp; Accounting</div><div class="wmi-desc">Monthly books, financial statements &amp; reporting</div></div></div>
+      <div class="wa-menu-item" data-service="2"><div class="wmi-num">2</div><div><div class="wmi-text">&#128187; Tax Services &amp; SARS Audits</div><div class="wmi-desc">Tax returns, planning &amp; SARS representation</div></div></div>
+      <div class="wa-menu-item" data-service="3"><div class="wmi-num">3</div><div><div class="wmi-text">&#128176; Tax Debt Resolution</div><div class="wmi-desc">SARS debt negotiation &amp; payment arrangements</div></div></div>
+      <div class="wa-menu-item" data-service="4"><div class="wmi-num">4</div><div><div class="wmi-text">&#128101; Payroll Management</div><div class="wmi-desc">Salaries, UIF, SDL &amp; employee tax certificates</div></div></div>
+      <div class="wa-menu-item" data-service="5"><div class="wmi-num">5</div><div><div class="wmi-text">&#128196; CIPC Registrations</div><div class="wmi-desc">Company registration, annual returns &amp; amendments</div></div></div>
+      <div class="wa-menu-item" data-service="6"><div class="wmi-num">6</div><div><div class="wmi-text">&#127959; CIDB Applications</div><div class="wmi-desc">Construction grading &amp; registration</div></div></div>
+      <div class="wa-menu-item" data-service="7"><div class="wmi-num">7</div><div><div class="wmi-text">&#128202; Project Management</div><div class="wmi-desc">Project oversight, timelines &amp; deliverables</div></div></div>
+      <div class="wa-menu-item" data-service="8"><div class="wmi-num">8</div><div><div class="wmi-text">&#128161; Business Advisory</div><div class="wmi-desc">Strategy, growth planning &amp; consulting</div></div></div>
+      <div class="wa-menu-item" data-service="0"><div class="wmi-num">&#9733;</div><div><div class="wmi-text">&#128172; General Enquiry</div><div class="wmi-desc">Not sure? Chat with us about anything</div></div></div>
+    </div>
+    <div class="wa-menu-footer">
+      <p>Select any service above — your WhatsApp will open with a pre-filled message</p>
+      <button class="wa-menu-call" onclick="window.open('tel:0789786909')">&#128222; Or Call Us Now</button>
+    </div>
+  </div>
+</div>
+
+<!-- AI CHAT AGENT FAB -->
+<button class="ai-chat-fab" id="aiChatFab" aria-label="AI Assistant">
+  <div class="ai-chat-badge"></div>
+  <svg fill="none" stroke="var(--navy)" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2a7 7 0 017 7c0 2.38-1.19 4.47-3 5.74V17a2 2 0 01-2 2h-4a2 2 0 01-2-2v-2.26C6.19 13.47 5 11.38 5 9a7 7 0 017-7z"/><path d="M9 21h6"/><path d="M10 17v4"/><path d="M14 17v4"/><circle cx="10" cy="9" r="1" fill="var(--navy)"/><circle cx="14" cy="9" r="1" fill="var(--navy)"/></svg>
+</button>
+
+<!-- AI CHAT WINDOW -->
+<div class="ai-chat-window" id="aiChatWindow">
+  <div class="ai-chat-head">
+    <div class="ai-chat-avatar">BB</div>
+    <div class="ai-chat-head-info">
+      <div class="ai-chat-head-name">Buzz AI Assistant</div>
+      <div class="ai-chat-head-status"><span class="online-dot"></span> Online — Ask me anything</div>
+    </div>
+    <button class="ai-chat-close" id="aiChatClose" aria-label="Close chat">&times;</button>
+  </div>
+  <div class="ai-chat-messages" id="aiChatMessages"></div>
+  <div class="ai-quick-actions" id="aiQuickActions">
+    <button class="ai-quick-btn" data-q="What services do you offer?">Our Services</button>
+    <button class="ai-quick-btn" data-q="How can you help with SARS?">SARS Help</button>
+    <button class="ai-quick-btn" data-q="What are your fees?">Pricing</button>
+    <button class="ai-quick-btn" data-q="How do I register a company?">Company Reg</button>
+    <button class="ai-quick-btn" data-q="Where are you located?">Location</button>
+    <button class="ai-quick-btn" data-q="I need payroll help">Payroll</button>
+  </div>
+  <div class="ai-chat-input-wrap">
+    <input type="text" class="ai-chat-input" id="aiChatInput" placeholder="Ask about our services..." autocomplete="off">
+    <button class="ai-chat-send" id="aiChatSend" aria-label="Send">
+      <svg fill="none" stroke="var(--navy)" stroke-width="2.5" viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+    </button>
+  </div>
+</div>
+
+<div class="back-top" id="backTop" role="button" aria-label="Back to top">&#8679;</div>
+
+<div class="mobile-cta-bar">
+  <a href="tel:0789786909" class="call-btn">&#128222; Call</a>
+  <button class="wa-btn" onclick="openWaMenu()" style="border:none;cursor:pointer">&#128172; WhatsApp</button>
+</div>
+
+<script>
+/* ═══════════════════════════════════════
+   CUSTOM CURSOR GLOW (desktop only)
+   ═══════════════════════════════════════ */
+(function(){
+  const glow = document.getElementById('cursorGlow');
+  if(!glow || !window.matchMedia('(pointer:fine)').matches) return;
+  let mx=0,my=0,gx=0,gy=0;
+  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});
+  function animate(){
+    gx+=(mx-gx)*0.15;gy+=(my-gy)*0.15;
+    glow.style.left=gx+'px';glow.style.top=gy+'px';
+    requestAnimationFrame(animate);
+  }
+  animate();
+  // Enlarge on interactive elements
+  const hoverEls='a,button,.service-card,.ind-tag,.ci-card,.why-feature,.counter-card,.hc-item,.faq-q,.wa-menu-item,.ai-quick-btn,.social-link,.highlight-item,.t-dot,.nav-cta';
+  document.addEventListener('mouseover',e=>{if(e.target.closest(hoverEls))glow.classList.add('active')});
+  document.addEventListener('mouseout',e=>{if(e.target.closest(hoverEls))glow.classList.remove('active')});
+})();
+
+/* ═══════════════════════════════════════
+   HERO FLOATING PARTICLES
+   ═══════════════════════════════════════ */
+(function(){
+  const container=document.getElementById('heroParticles');
+  if(!container)return;
+  for(let i=0;i<20;i++){
+    const p=document.createElement('div');
+    p.className='particle';
+    p.style.left=Math.random()*100+'%';
+    p.style.animationDuration=(8+Math.random()*12)+'s';
+    p.style.animationDelay=(Math.random()*10)+'s';
+    p.style.width=p.style.height=(2+Math.random()*4)+'px';
+    container.appendChild(p);
+  }
+})();
+
+/* ═══════════════════════════════════════
+   JOTFORM IFRAME AUTO-RESIZE & SUBMIT HANDLER
+   Listens for messages from the Jotform iframe
+   to auto-resize and handle form submission events.
+   ═══════════════════════════════════════ */
+window.addEventListener('message',function(e){
+  var jfIframe=document.getElementById('JotFormIFrame-263340857239059');
+  if(!jfIframe)return;
+  if(typeof e.data==='object'){
+    // Handle Jotform postMessage events
+    if(e.data.action==='setHeight'&&e.data.height){
+      jfIframe.style.height=e.data.height+'px';
+    }
+    if(e.data.frameHeight){
+      jfIframe.style.height=e.data.frameHeight+'px';
+    }
+    if(e.data.action==='submission-completed'){
+      // Scroll to the form so user sees the thank-you message
+      jfIframe.scrollIntoView({behavior:'smooth',block:'center'});
+    }
+    return;
+  }
+  if(typeof e.data==='string'){
+    try{
+      var d=JSON.parse(e.data);
+      if(d.action==='setHeight'&&d.height){
+        jfIframe.style.height=d.height+'px';
+      }
+      if(d.action==='submission-completed'){
+        jfIframe.scrollIntoView({behavior:'smooth',block:'center'});
+      }
+    }catch(err){}
+  }
+  if(e.data&&e.data.frameHeight){
+    jfIframe.style.height=e.data.frameHeight+'px';
+  }
+});
+
+/* ═══════════════════════════════════════
+   CORE SCRIPTS
+   ═══════════════════════════════════════ */
+document.getElementById('year').textContent = new Date().getFullYear();
+
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 60);
+  document.getElementById('backTop').classList.toggle('show', window.scrollY > 500);
+  const h = document.documentElement;
+  const scrolled = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+  document.getElementById('scrollProgress').style.width = scrolled + '%';
+});
+document.getElementById('backTop').addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+function toggleMenu(open){
+  const isOpen = open !== undefined ? open : !hamburger.classList.contains('open');
+  hamburger.classList.toggle('open', isOpen);
+  mobileMenu.classList.toggle('open', isOpen);
+  hamburger.setAttribute('aria-expanded', isOpen);
+  document.body.style.overflow = isOpen ? 'hidden' : '';
+}
+hamburger.addEventListener('click', () => toggleMenu());
+mobileMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => toggleMenu(false)));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') toggleMenu(false); });
+
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a:not(.nav-cta)');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 200) current = s.getAttribute('id'); });
+  navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current));
+});
+
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 60);
+      revealObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => revealObserver.observe(el));
+
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const el = entry.target;
+      const target = +el.dataset.target;
+      const suffix = el.dataset.suffix || '';
+      let current = 0;
+      const step = Math.max(1, Math.ceil(target / 60));
+      const timer = setInterval(() => {
+        current += step;
+        if (current >= target) { current = target; clearInterval(timer); }
+        el.textContent = current.toLocaleString() + suffix;
+      }, 25);
+      counterObserver.unobserve(el);
+    }
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('[data-target]').forEach(el => counterObserver.observe(el));
+
+// Testimonial carousel
+const tCards = document.querySelectorAll('.testimonial-card');
+const tDotsWrap = document.getElementById('testimonialDots');
+let tIndex = 0, tTimer;
+tCards.forEach((_, i) => {
+  const dot = document.createElement('button');
+  dot.className = 't-dot' + (i === 0 ? ' active' : '');
+  dot.setAttribute('aria-label', 'Show testimonial ' + (i + 1));
+  dot.addEventListener('click', () => showTestimonial(i));
+  tDotsWrap.appendChild(dot);
+});
+function showTestimonial(i){
+  tCards[tIndex].classList.remove('active');
+  tDotsWrap.children[tIndex].classList.remove('active');
+  tIndex = i;
+  tCards[tIndex].classList.add('active');
+  tDotsWrap.children[tIndex].classList.add('active');
+}
+function nextTestimonial(){ showTestimonial((tIndex + 1) % tCards.length); }
+function startAutoplay(){ tTimer = setInterval(nextTestimonial, 6000); }
+startAutoplay();
+document.getElementById('testimonialCarousel').addEventListener('mouseenter', () => clearInterval(tTimer));
+document.getElementById('testimonialCarousel').addEventListener('mouseleave', startAutoplay);
+
+// Touch swipe for testimonials
+(function(){
+  const carousel = document.getElementById('testimonialCarousel');
+  let touchStartX=0;
+  carousel.addEventListener('touchstart',e=>{touchStartX=e.touches[0].clientX},{passive:true});
+  carousel.addEventListener('touchend',e=>{
+    const diff=touchStartX-e.changedTouches[0].clientX;
+    if(Math.abs(diff)>50){
+      clearInterval(tTimer);
+      if(diff>0) showTestimonial((tIndex+1)%tCards.length);
+      else showTestimonial((tIndex-1+tCards.length)%tCards.length);
+      startAutoplay();
+    }
+  },{passive:true});
+})();
+
+// FAQ accordion
+document.querySelectorAll('.faq-q').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.closest('.faq-item');
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+    if (!wasOpen) item.classList.add('open');
+  });
+});
+
+// Share-site button
+const shareSiteBtn = document.getElementById('shareSiteBtn');
+if (shareSiteBtn) {
+  shareSiteBtn.addEventListener('click', () => {
+    const url = window.location.href;
+    const text = `Check out Buzz Books — accounting, tax, compliance & advisory: ${url}`;
+    if (navigator.share) {
+      navigator.share({ title: 'Buzz Books', text, url }).catch(() => {});
+    } else {
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+    }
+  });
+}
+
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', function(e){
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target){ e.preventDefault(); target.scrollIntoView({behavior:'smooth'}); }
+  });
+});
+
+/* ═══════════════════════════════════════
+   WHATSAPP SERVICE MENU SYSTEM
+   ═══════════════════════════════════════ */
+const waServiceMessages = {
+  '1': `Hi Buzz Books! \u{1F44B}\n\nI'm interested in *Bookkeeping & Accounting* services.\n\nPlease share details on:\n\u{1F4CB} Monthly bookkeeping packages\n\u{1F4CA} Financial statements & reporting\n\u{1F4B0} Pricing and turnaround times\n\nThank you!`,
+  '2': `Hi Buzz Books! \u{1F44B}\n\nI need help with *Tax Services & SARS Audits*.\n\nPlease advise on:\n\u{1F4DD} Tax return preparation & filing\n\u{1F50D} SARS audit representation\n\u{1F4C5} Tax planning & strategy\n\u{1F4B0} Your fees for tax services\n\nThank you!`,
+  '3': `Hi Buzz Books! \u{1F44B}\n\nI need help with *Tax Debt Resolution*.\n\nI'd like to know about:\n\u{2696} SARS debt negotiation\n\u{1F4CB} Payment arrangement options\n\u{1F504} Penalty & interest reduction\n\u{1F4B0} Consultation fees\n\nThank you!`,
+  '4': `Hi Buzz Books! \u{1F44B}\n\nI'm looking for *Payroll Management* services.\n\nPlease share info on:\n\u{1F465} Monthly payroll processing\n\u{1F4C4} UIF & SDL submissions\n\u{1F9FE} Employee tax certificates (IRP5)\n\u{1F4B0} Per-employee pricing\n\nThank you!`,
+  '5': `Hi Buzz Books! \u{1F44B}\n\nI need *CIPC Secretarial Services*.\n\nI'd like help with:\n\u{1F3E2} New company registration\n\u{1F4CB} Annual returns filing\n\u{270F} Director/member amendments\n\u{1F4C4} BEE certificates\n\u{1F4B0} Registration fees\n\nThank you!`,
+  '6': `Hi Buzz Books! \u{1F44B}\n\nI need help with *CIDB Applications*.\n\nPlease advise on:\n\u{1F3D7} New CIDB registration\n\u{2B06} Grading upgrades\n\u{1F4CB} Annual renewals\n\u{1F4B0} Application fees\n\nThank you!`,
+  '7': `Hi Buzz Books! \u{1F44B}\n\nI'm interested in *Project Management* services.\n\nPlease share details on:\n\u{1F4CA} Project planning & oversight\n\u{23F0} Timeline & milestone tracking\n\u{1F4CB} Budget & resource management\n\u{1F4B0} Consulting fees\n\nThank you!`,
+  '8': `Hi Buzz Books! \u{1F44B}\n\nI'd like to discuss *Business Advisory & Consulting*.\n\nI'm looking for:\n\u{1F4C8} Growth strategy & planning\n\u{1F4A1} Business restructuring advice\n\u{1F504} Process optimisation\n\u{1F4B0} Advisory fees\n\nThank you!`,
+  '0': `Hi Buzz Books! \u{1F44B}\n\nI'd like to find out more about your services.\n\nPlease help me choose the right service for my needs.\n\nThank you!`
+};
+
+function openWaMenu(){ document.getElementById('waMenuOverlay').classList.add('open'); }
+
+document.getElementById('waFab').addEventListener('click', openWaMenu);
+document.getElementById('waMenuClose').addEventListener('click', () => {
+  document.getElementById('waMenuOverlay').classList.remove('open');
+});
+document.getElementById('waMenuOverlay').addEventListener('click', (e) => {
+  if(e.target === e.currentTarget) e.currentTarget.classList.remove('open');
+});
+
+document.querySelectorAll('.wa-menu-item').forEach(item => {
+  item.addEventListener('click', () => {
+    const svc = item.dataset.service;
+    const msg = waServiceMessages[svc] || waServiceMessages['0'];
+    window.open(`https://wa.me/27789786909?text=${encodeURIComponent(msg)}`, '_blank');
+    document.getElementById('waMenuOverlay').classList.remove('open');
+  });
+});
+
+// Intercept CTA WhatsApp links
+document.querySelectorAll('a[href*="wa.me/27789786909"]').forEach(link => {
+  if(!link.closest('.wa-menu') && !link.closest('.mobile-cta-bar')){
+    link.addEventListener('click', (e) => { e.preventDefault(); openWaMenu(); });
+  }
+});
+
+/* ═══════════════════════════════════════
+   AI CHAT AGENT
+   ═══════════════════════════════════════ */
+const aiKnowledge = {
+  services: {
+    'bookkeeping': 'We offer comprehensive **Bookkeeping & Accounting** services including monthly financial record-keeping, bank reconciliations, financial statements (income statement, balance sheet, cash flow), management accounts, and audit-ready reporting. We use Sage, Xero, QuickBooks and Pastel.',
+    'tax': 'Our **Tax Services** include income tax returns (ITR12/ITR14), provisional tax, VAT registration & returns, PAYE submissions, tax planning & strategy, and full SARS audit representation. We handle personal, company, trust and CC tax.',
+    'sars': 'We specialise in **SARS Compliance** — resolving disputes, audit representation, tax debt negotiations, payment arrangements, penalty remissions, and bringing overdue returns up to date. We act as your registered tax practitioner with SARS eFiling.',
+    'debt': 'Our **Tax Debt Resolution** service helps negotiate with SARS to reduce penalties and interest, set up affordable payment arrangements, and clear outstanding tax debts. We\'ve helped clients settle debts from R50k to R5m+.',
+    'payroll': 'We handle **Payroll Management** end-to-end: salary processing, payslip generation, UIF declarations, SDL payments, PAYE calculations, IRP5/IT3(a) certificates, leave management, and EMP201/EMP501 submissions to SARS.',
+    'cipc': '**CIPC Services** include new company registration (Pty Ltd, NPC, Inc), annual return filing, director changes, registered address amendments, name reservations, BEE certificates, and company deregistration.',
+    'cidb': '**CIDB Applications**: We handle new contractor registrations, grading upgrades (Grade 1-9), annual renewals, and ensure your CIDB grading matches your project capacity for construction tenders.',
+    'project': 'Our **Project Management** services include project planning, timeline management, budget oversight, resource allocation, risk management, and progress reporting — keeping your initiatives on track.',
+    'advisory': 'Our **Business Advisory** service covers growth strategy, financial planning, business restructuring, cash flow optimisation, budgeting, feasibility studies, and ongoing strategic consulting.'
+  },
+  general: {
+    'pricing': 'Our pricing depends on the size and complexity of your business. We offer:\n\n**Bookkeeping**: from R2,500/month\n**Tax returns**: from R1,500\n**Payroll**: from R150/employee/month\n**CIPC registration**: from R1,200\n\nContact us for a personalised quote — we\'re happy to tailor a package.',
+    'location': 'We\'re based at **Cedarwoods Offices, Bryanston**, Johannesburg. Our office hours are **Monday to Friday, 08:00 – 17:00**. We also serve clients remotely across all of South Africa.',
+    'hours': 'Our business hours are **Monday to Friday, 08:00 – 17:00**. For urgent matters, WhatsApp us on 078 978 6909 and we\'ll respond as quickly as possible.',
+    'contact': 'You can reach us via:\n\n**WhatsApp/Call**: 078 978 6909\n**Email**: Buzzbookss1@gmail.com\n**Office**: Cedarwoods Offices, Bryanston\n\nOr fill out the contact form on this page!',
+    'industries': 'We serve **9 key industries**: Construction, Civil Engineering, Manufacturing, Farming & Agriculture, NPOs, Schools & Education, Insurance, Legal Services, and Healthcare. We also take on clients from any sector.',
+    'about': 'Buzz Books is a Bryanston-based accounting & advisory firm with 10+ years experience serving 500+ clients. We\'re SARS-registered tax practitioners and CIPC accredited. Our motto: "We understand business. We strengthen businesses."',
+    'start': 'Getting started is easy!\n\n1. Message us on WhatsApp (078 978 6909)\n2. We\'ll schedule a free initial consultation\n3. We assess your needs and propose a solution\n4. You\'re onboarded — typically within 48 hours!',
+  }
+};
+
+const aiChat = {
+  messages: document.getElementById('aiChatMessages'),
+  input: document.getElementById('aiChatInput'),
+  quickActions: document.getElementById('aiQuickActions'),
+  init(){
+    this.addBotMsg('Hi there! I\'m the **Buzz Books AI Assistant**. I can help you with:\n\n• Our services & pricing\n• SARS & tax questions\n• Company registration info\n• Booking a consultation\n\nHow can I help you today?');
+  },
+  addBotMsg(text){
+    const div = document.createElement('div');
+    div.className = 'ai-msg bot';
+    div.innerHTML = this.formatText(text);
+    this.messages.appendChild(div);
+    this.scrollBottom();
+  },
+  addUserMsg(text){
+    const div = document.createElement('div');
+    div.className = 'ai-msg user';
+    div.textContent = text;
+    this.messages.appendChild(div);
+    this.scrollBottom();
+  },
+  showTyping(){
+    const div = document.createElement('div');
+    div.className = 'ai-msg bot typing';
+    div.innerHTML = '<div class="typing-dots"><span></span><span></span><span></span></div>';
+    this.messages.appendChild(div);
+    this.scrollBottom();
+    return div;
+  },
+  formatText(t){
+    return t.replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>').replace(/\n/g,'<br>');
+  },
+  scrollBottom(){
+    this.messages.scrollTop = this.messages.scrollHeight;
+  },
+  async respond(userText){
+    this.addUserMsg(userText);
+    this.quickActions.style.display = 'none';
+    const typing = this.showTyping();
+    await new Promise(r => setTimeout(r, 600 + Math.random()*800));
+    typing.remove();
+    const answer = this.getAnswer(userText.toLowerCase());
+    this.addBotMsg(answer);
+    setTimeout(() => {
+      this.quickActions.innerHTML = '';
+      const followUps = ['Our Services','Pricing','Contact Us','Book Consultation'];
+      followUps.forEach(label => {
+        const btn = document.createElement('button');
+        btn.className = 'ai-quick-btn';
+        btn.textContent = label;
+        btn.addEventListener('click', () => this.respond(label));
+        this.quickActions.appendChild(btn);
+      });
+      this.quickActions.style.display = 'flex';
+    }, 300);
+  },
+  getAnswer(q){
+    if(/^(hi|hello|hey|howzit|good\s?(morning|afternoon|evening)|sawubona|molo)/i.test(q))
+      return 'Hello! Welcome to Buzz Books. I\'m here to help with accounting, tax, compliance, or any business questions. What would you like to know?';
+    if(/^(thanks|thank you|cheers|appreciate|dankie)/i.test(q))
+      return 'You\'re welcome! Is there anything else I can help with? You can also WhatsApp us on **078 978 6909** to speak with our team directly.';
+    if(/services|what (do|can) you (do|offer)|what.*offer|help.*with/i.test(q))
+      return 'We offer a full range of business services:\n\n**Bookkeeping & Accounting**\n**Tax Services & SARS Audits**\n**Tax Debt Resolution**\n**Payroll Management**\n**CIPC Registrations**\n**CIDB Applications**\n**Project Management**\n**Business Advisory**\n\nWhich service interests you? I can share more details!';
+    if(/bookkeep|accounting|financial (statement|record)/i.test(q)) return aiKnowledge.services.bookkeeping;
+    if(/tax.*(return|service|filing|plan)|itr|vat\b|provisional/i.test(q)) return aiKnowledge.services.tax;
+    if(/sars|audit|efiling|e-filing|compliance.*sars/i.test(q)) return aiKnowledge.services.sars;
+    if(/debt|owe.*sars|outstanding.*tax|penalty|payment.*arrange/i.test(q)) return aiKnowledge.services.debt;
+    if(/payroll|salary|salaries|uif|sdl|paye|irp5|payslip/i.test(q)) return aiKnowledge.services.payroll;
+    if(/cipc|company.*reg|pty.*ltd|annual.*return|director.*change|bee/i.test(q)) return aiKnowledge.services.cipc;
+    if(/cidb|construction.*reg|grad(e|ing)|contractor.*reg/i.test(q)) return aiKnowledge.services.cidb;
+    if(/project.*manage|timeline|milestone/i.test(q)) return aiKnowledge.services.project;
+    if(/advisory|consult|strategy|restructur|growth.*plan|feasibility/i.test(q)) return aiKnowledge.services.advisory;
+    if(/pric|cost|fee|how much|rate|quote|package|afford/i.test(q)) return aiKnowledge.general.pricing;
+    if(/where|location|office|address|bryanston|cedarwood/i.test(q)) return aiKnowledge.general.location;
+    if(/hour|open|close|time|when.*available/i.test(q)) return aiKnowledge.general.hours;
+    if(/contact|reach|phone|email|number|whatsapp/i.test(q)) return aiKnowledge.general.contact;
+    if(/industr|sector|who.*serve|construction|farming|school|npo|healthcare|legal|insurance|manufactur/i.test(q)) return aiKnowledge.general.industries;
+    if(/about|who.*are|what.*buzz|tell.*about|experience|history/i.test(q)) return aiKnowledge.general.about;
+    if(/start|begin|onboard|sign.*up|how.*start|get.*going|book.*consult/i.test(q)) return aiKnowledge.general.start;
+    if(/register.*(company|business|pty|cc)|new.*company|incorporate/i.test(q))
+      return 'To **register a new company**, we handle everything:\n\n1. Name reservation with CIPC\n2. Company registration (Pty Ltd, NPC, Inc)\n3. Tax registration (Income Tax, VAT, PAYE, UIF, SDL)\n4. SARS eFiling setup\n\nThe process typically takes **5-10 business days**. Starting from **R1,200**.\n\nWant to get started? WhatsApp us on 078 978 6909!';
+    return 'That\'s a great question! For detailed or specific enquiries, our team can assist you best.\n\n**WhatsApp us**: 078 978 6909\n**Email**: Buzzbookss1@gmail.com\n\nOr I can help with info about our **services**, **pricing**, **location**, or **how to get started**. Just ask!';
+  }
+};
+
+// AI Chat events
+document.getElementById('aiChatFab').addEventListener('click', () => {
+  const win = document.getElementById('aiChatWindow');
+  const isOpen = win.classList.contains('open');
+  if(isOpen){
+    win.classList.remove('open');
+  } else {
+    win.classList.add('open');
+    if(!win.dataset.inited){
+      aiChat.init();
+      win.dataset.inited = '1';
+    }
+    aiChat.input.focus();
+  }
+});
+
+document.getElementById('aiChatClose').addEventListener('click', () => {
+  document.getElementById('aiChatWindow').classList.remove('open');
+});
+
+function sendAiMsg(){
+  const val = aiChat.input.value.trim();
+  if(!val) return;
+  aiChat.input.value = '';
+  aiChat.respond(val);
+}
+document.getElementById('aiChatSend').addEventListener('click', sendAiMsg);
+document.getElementById('aiChatInput').addEventListener('keydown', e => {
+  if(e.key === 'Enter') sendAiMsg();
+});
+
+document.querySelectorAll('.ai-quick-btn[data-q]').forEach(btn => {
+  btn.addEventListener('click', () => aiChat.respond(btn.dataset.q));
+});
+</script>
+</body>
+</html>
